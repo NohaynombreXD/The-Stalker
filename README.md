@@ -20,22 +20,7 @@ Port a **Minecraft Java + Forge** del addon Bedrock **The Stalker v0.9.57**.
 
 Aún **no** portado: corridor, gema (eventos), antorchas, tree stalker, 4 días, cama, música, modelos 3D del Bedrock.
 
-## Cómo compilar
-
-1. Instala **JDK 25** (Minecraft 26.x lo requiere).
-2. Descarga el **Forge MDK** para `26.1.2-64.1.8` desde:  
-   https://files.minecraftforge.net/net/minecraftforge/forge/index_26.1.2.html  
-   (Gradle: `26.1.2-64.1.8`).
-3. Copia estos fuentes sobre el MDK **o** abre esta carpeta y ajusta si el MDK trae otra plantilla.
-4. En la carpeta del proyecto:
-
-```bash
-./gradlew genEclipseRuns   # o genIntellijRuns
-./gradlew runClient        # prueba
-./gradlew build            # genera el .jar en build/libs/
-```
-
-5. El `.jar` va en la carpeta `mods` del cliente con **Forge 64.1.8** para **MC 26.1.2**.
+El `.jar` va en la carpeta `mods` del cliente con **Forge 64.1.8** para **MC 26.1.2**.
 
 > Si Gradle falla por paquetes renombrados en 26.x, abre el MDK oficial de 26.1.2 y mueve estas clases ahí; la lógica del Stalker es la misma.
 
