@@ -1,0 +1,13 @@
+{
+  "item.thestalker.observer_eye": "Observer's Eye",
+  "item.thestalker.stalker_gem": "Stalker's Gem",
+  "entity.thestalker.stalker": "The Stalker",
+  "entity.thestalker.stalker_horned": "Horned Stalker",
+  "itemGroup.thestalker": "The Stalker",
+  "message.thestalker.knock": "*knocking on the window*",
+  "message.thestalker.no_exit": "DON'T GO OUTSIDE",
+  "message.thestalker.hello": "Hello...",
+  "message.thestalker.run": "Run",
+  "message.thestalker.distance": "The Stalker is %s blocks away from you...",
+  "message.thestalker.outdoors_hint": "(You are outside: distance event. Go indoors for the window scene.)"
+}
