@@ -19,12 +19,12 @@ public final class ModItems {
 
     public static final RegistryObject<Item> OBSERVER_EYE = REGISTER.register(
             "observer_eye",
-            () -> new ObserverEyeItem(new Item.Properties().stacksTo(1))
+            () -> new ObserverEyeItem(new Item.Properties().setId(REGISTER.key("observer_eye")).stacksTo(1))
     );
 
     public static final RegistryObject<Item> STALKER_GEM = REGISTER.register(
             "stalker_gem",
-            () -> new Item(new Item.Properties().stacksTo(1))
+            () -> new Item(new Item.Properties().setId(REGISTER.key("stalker_gem")).stacksTo(1))
     );
 
     public static final RegistryObject<CreativeModeTab> TAB = CREATIVE_TABS.register(

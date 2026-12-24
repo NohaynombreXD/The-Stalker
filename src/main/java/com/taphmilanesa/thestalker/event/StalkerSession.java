@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Map;
@@ -57,16 +58,16 @@ public final class StalkerSession {
         s.outTicks = 0;
         s.hornedId = null;
 
-        player.displayClientMessage(Component.translatable("message.thestalker.knock"), false);
-        player.playNotifySound(SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, SoundSource.HOSTILE, 0.8f, 0.7f);
+        player.sendSystemMessage(Component.translatable("message.thestalker.knock"));
+        player.level().playSound(null, player.blockPosition(), SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, SoundSource.HOSTILE, 0.8f, 0.7f);
 
         Vec3 spot = StalkerUtil.findWindowSpot(player, 14);
         if (spot == null) spot = StalkerUtil.findBehindSpot(player, 4.0);
 
-        ServerLevel level = player.serverLevel();
-        StalkerHornedEntity horned = ModEntities.STALKER_HORNED.get().create(level);
+        ServerLevel level = player.level();
+        StalkerHornedEntity horned = ModEntities.STALKER_HORNED.get().create(level, EntitySpawnReason.TRIGGERED);
         if (horned != null) {
-            horned.moveTo(spot.x, spot.y, spot.z, player.getYRot() + 180f, 0f);
+            horned.snapTo(spot.x, spot.y, spot.z, player.getYRot() + 180f, 0f);
             level.addFreshEntity(horned);
             s.hornedId = horned.getUUID();
         }
@@ -80,16 +81,15 @@ public final class StalkerSession {
         s.fakeDistance = 500;
 
         Vec3 spot = StalkerUtil.findBehindSpot(player, 28.0);
-        ServerLevel level = player.serverLevel();
-        StalkerEntity stalker = ModEntities.STALKER.get().create(level);
+        ServerLevel level = player.level();
+        StalkerEntity stalker = ModEntities.STALKER.get().create(level, EntitySpawnReason.TRIGGERED);
         if (stalker != null) {
-            stalker.moveTo(spot.x, spot.y, spot.z, 0f, 0f);
+            stalker.snapTo(spot.x, spot.y, spot.z, 0f, 0f);
             stalker.setPrey(player);
             level.addFreshEntity(stalker);
             s.stalkerId = stalker.getUUID();
         }
-        player.displayClientMessage(
-                Component.translatable("message.thestalker.distance", s.fakeDistance), true);
+        player.sendOverlayMessage(Component.translatable("message.thestalker.distance", s.fakeDistance));
     }
 
     public static void tick(ServerPlayer player) {
@@ -110,11 +110,10 @@ public final class StalkerSession {
 
     private static void tickCountdown(ServerPlayer player, State s) {
         if (s.ticks % 20 == 0 && s.countdown >= 0) {
-            player.displayClientMessage(
-                    Component.literal("§c" + Component.translatable("message.thestalker.no_exit").getString()
-                            + "\n§f" + s.countdown + "s"), true);
+            player.sendOverlayMessage(Component.literal("§c" + Component.translatable("message.thestalker.no_exit").getString()
+                            + "\n§f" + s.countdown + "s"));
             if (s.countdown > 0) {
-                player.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 0.7f, 1.0f);
+                player.level().playSound(null, player.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 0.7f, 1.0f);
             }
             s.countdown--;
         }
@@ -140,30 +139,30 @@ public final class StalkerSession {
         removeHorned(player, s);
 
         Vec3 behind = StalkerUtil.findBehindSpot(player, 3.5);
-        ServerLevel level = player.serverLevel();
-        StalkerHornedEntity horned = ModEntities.STALKER_HORNED.get().create(level);
+        ServerLevel level = player.level();
+        StalkerHornedEntity horned = ModEntities.STALKER_HORNED.get().create(level, EntitySpawnReason.TRIGGERED);
         if (horned != null) {
-            horned.moveTo(behind.x, behind.y, behind.z, player.getYRot() + 180f, 0f);
+            horned.snapTo(behind.x, behind.y, behind.z, player.getYRot() + 180f, 0f);
             level.addFreshEntity(horned);
             s.hornedId = horned.getUUID();
         }
-        player.displayClientMessage(Component.translatable("message.thestalker.hello"), false);
-        player.playNotifySound(SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 0.6f, 0.7f);
+        player.sendSystemMessage(Component.translatable("message.thestalker.hello"));
+        player.level().playSound(null, player.blockPosition(), SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 0.6f, 0.7f);
     }
 
     private static void tickScare(ServerPlayer player, State s) {
         if (s.ticks == 40 || s.ticks == 55 || s.ticks == 70) {
-            player.displayClientMessage(Component.translatable("message.thestalker.run"), true);
+            player.sendOverlayMessage(Component.translatable("message.thestalker.run"));
         }
         if (s.ticks >= 90) {
             removeHorned(player, s);
             s.phase = Phase.HUNT;
             s.ticks = 0;
             Vec3 spot = StalkerUtil.findBehindSpot(player, 8.0);
-            ServerLevel level = player.serverLevel();
-            StalkerEntity stalker = ModEntities.STALKER.get().create(level);
+            ServerLevel level = player.level();
+            StalkerEntity stalker = ModEntities.STALKER.get().create(level, EntitySpawnReason.TRIGGERED);
             if (stalker != null) {
-                stalker.moveTo(spot.x, spot.y, spot.z, 0f, 0f);
+                stalker.snapTo(spot.x, spot.y, spot.z, 0f, 0f);
                 stalker.setPrey(player);
                 level.addFreshEntity(stalker);
                 s.stalkerId = stalker.getUUID();
@@ -175,20 +174,19 @@ public final class StalkerSession {
         if (s.ticks % 2 == 0 && s.fakeDistance > 0) {
             s.fakeDistance = Math.max(0, s.fakeDistance - 1);
             if (s.ticks % 20 == 0) {
-                player.displayClientMessage(
-                        Component.translatable("message.thestalker.distance", s.fakeDistance), true);
+                player.sendOverlayMessage(Component.translatable("message.thestalker.distance", s.fakeDistance));
             }
         }
         if (s.fakeDistance <= 20) {
             s.phase = Phase.HUNT;
-            player.displayClientMessage(Component.translatable("message.thestalker.run"), true);
+            player.sendOverlayMessage(Component.translatable("message.thestalker.run"));
         }
         if (s.ticks > 20 * 180) clear(player.getUUID());
     }
 
     private static void removeHorned(ServerPlayer player, State s) {
         if (s.hornedId == null) return;
-        var e = player.serverLevel().getEntity(s.hornedId);
+        var e = player.level().getEntity(s.hornedId);
         if (e != null) e.discard();
         s.hornedId = null;
     }

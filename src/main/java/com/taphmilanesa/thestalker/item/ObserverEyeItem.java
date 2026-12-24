@@ -5,10 +5,9 @@ import com.taphmilanesa.thestalker.util.StalkerUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
@@ -22,25 +21,22 @@ public class ObserverEyeItem extends Item {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (level.isClientSide || !(player instanceof ServerPlayer serverPlayer)) {
-            return InteractionResultHolder.success(stack);
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
+            return InteractionResult.SUCCESS;
         }
 
         if (StalkerSession.isBusy(serverPlayer.getUUID())) {
-            serverPlayer.displayClientMessage(
-                    Component.literal("§7Ya hay un evento en marcha."), true);
-            return InteractionResultHolder.fail(stack);
+            serverPlayer.sendOverlayMessage(Component.literal("§7Ya hay un evento en marcha."));
+            return InteractionResult.FAIL;
         }
 
         if (StalkerUtil.isIndoors(serverPlayer)) {
             StalkerSession.startKnockIntro(serverPlayer);
         } else {
-            serverPlayer.displayClientMessage(
-                    Component.translatable("message.thestalker.outdoors_hint"), true);
+            serverPlayer.sendOverlayMessage(Component.translatable("message.thestalker.outdoors_hint"));
             StalkerSession.startDistanceEvent(serverPlayer);
         }
-        return InteractionResultHolder.consume(stack);
+        return InteractionResult.CONSUME;
     }
 }

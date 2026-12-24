@@ -17,7 +17,7 @@ public final class ModEntities {
                     .sized(0.7f, 2.4f)
                     .clientTrackingRange(64)
                     .updateInterval(1)
-                    .build("stalker")
+                    .build(REGISTER.key("stalker"))
     );
 
     public static final RegistryObject<EntityType<StalkerHornedEntity>> STALKER_HORNED = REGISTER.register(
@@ -26,7 +26,7 @@ public final class ModEntities {
                     .sized(0.7f, 2.0f)
                     .clientTrackingRange(48)
                     .updateInterval(2)
-                    .build("stalker_horned")
+                    .build(REGISTER.key("stalker_horned"))
     );
 
     private ModEntities() {}

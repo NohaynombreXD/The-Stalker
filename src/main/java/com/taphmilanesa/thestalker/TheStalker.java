@@ -1,10 +1,8 @@
 package com.taphmilanesa.thestalker;
 
 import com.taphmilanesa.thestalker.entity.ModEntities;
-import com.taphmilanesa.thestalker.event.StalkerEvents;
 import com.taphmilanesa.thestalker.item.ModItems;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.apache.logging.log4j.LogManager;
@@ -21,12 +19,11 @@ public class TheStalker {
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 
     public TheStalker(FMLJavaModLoadingContext context) {
-        IEventBus modBus = context.getModEventBus();
+        BusGroup modBus = context.getModBusGroup();
         ModItems.REGISTER.register(modBus);
         ModEntities.REGISTER.register(modBus);
         ModItems.CREATIVE_TABS.register(modBus);
 
-        MinecraftForge.EVENT_BUS.register(new StalkerEvents());
         LOGGER.info("The Stalker v0.1.0 (Forge / MC 26.1.2) cargado");
     }
 }

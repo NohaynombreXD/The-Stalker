@@ -33,9 +33,4 @@ public class StalkerHornedEntity extends Monster {
     public boolean isPushable() {
         return false;
     }
-
-    @Override
-    protected boolean shouldDespawnInPeaceful() {
-        return false;
-    }
 }

@@ -1,6 +1,7 @@
 package com.taphmilanesa.thestalker.util;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -13,13 +14,13 @@ public final class StalkerUtil {
     /** Techo sólido cerca encima (incluye losas/escaleras). Port isIndoors Bedrock v0.9.57. */
     public static boolean isIndoors(ServerPlayer player) {
         BlockPos base = player.blockPosition();
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         for (int dy = 2; dy <= 12; dy++) {
             BlockPos p = base.above(dy);
             BlockState state = level.getBlockState(p);
             if (state.isAir()) continue;
             if (state.is(BlockTags.LEAVES) || state.is(BlockTags.FLOWERS)) continue;
-            String id = state.getBlock().builtInRegistryHolder().key().location().getPath();
+            String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
             if (id.contains("glass") || id.contains("torch") || id.contains("lantern")
                     || id.contains("carpet") || id.contains("sign") || id.contains("banner")
                     || id.contains("ladder") || id.contains("vine") || id.contains("rail")) {
@@ -32,13 +33,13 @@ public final class StalkerUtil {
     }
 
     public static boolean isGlass(BlockState state) {
-        String id = state.getBlock().builtInRegistryHolder().key().location().getPath();
+        String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
         return id.contains("glass");
     }
 
     /** Cristal cerca → posición FUERA de la ventana. */
     public static Vec3 findWindowSpot(ServerPlayer player, int maxR) {
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         BlockPos origin = player.blockPosition();
         Vec3 playerPos = player.position();
         Vec3 best = null;
@@ -80,7 +81,7 @@ public final class StalkerUtil {
     public static Vec3 findBehindSpot(ServerPlayer player, double dist) {
         Vec3 look = player.getLookAngle();
         Vec3 behind = player.position().subtract(look.x * dist, 0, look.z * dist);
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         BlockPos ground = BlockPos.containing(behind.x, player.getY(), behind.z);
         for (int i = 0; i < 8; i++) {
             BlockPos p = ground.below(i);

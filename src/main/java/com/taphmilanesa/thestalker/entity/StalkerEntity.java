@@ -1,5 +1,6 @@
 package com.taphmilanesa.thestalker.entity;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -59,13 +60,8 @@ public class StalkerEntity extends Monster {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         if (hunting) amount *= 0.5f;
-        return super.hurt(source, amount);
-    }
-
-    @Override
-    protected boolean shouldDespawnInPeaceful() {
-        return false;
+        return super.hurtServer(level, source, amount);
     }
 }
