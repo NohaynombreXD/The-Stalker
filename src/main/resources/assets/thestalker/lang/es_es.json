@@ -3,11 +3,14 @@
   "item.thestalker.stalker_gem": "Gema del Stalker",
   "entity.thestalker.stalker": "The Stalker",
   "entity.thestalker.stalker_horned": "Stalker con Cuernos",
+  "entity.thestalker.tree_stalker": "Stalker del Árbol",
+  "entity.thestalker.stalker_2d": "Stalker 2D",
   "itemGroup.thestalker": "The Stalker",
   "message.thestalker.knock": "*golpean la ventana*",
   "message.thestalker.no_exit": "NO SALGAS",
   "message.thestalker.hello": "Hola...",
   "message.thestalker.run": "Corre",
   "message.thestalker.distance": "El Stalker está a %s bloques de ti...",
-  "message.thestalker.outdoors_hint": "(Estás fuera: evento de distancia. Entra a una casa para la escena de la ventana.)"
+  "message.thestalker.crossover_spawn": "Algo más está fuera del refugio...",
+  "message.thestalker.crossover_leave": "Se retiran juntas..."
 }

@@ -8,7 +8,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** Stalker con cuernos: ventana / susto (no caza solo). */
+/** thestalker:stalker_horned — ventana / NO SALGAS. */
 public class StalkerHornedEntity extends Monster {
     public StalkerHornedEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -30,7 +30,8 @@ public class StalkerHornedEntity extends Monster {
     }
 
     @Override
-    public boolean isPushable() {
-        return false;
-    }
+    public boolean isPushable() { return false; }
+
+    @Override
+    protected boolean shouldDespawnInPeaceful() { return false; }
 }

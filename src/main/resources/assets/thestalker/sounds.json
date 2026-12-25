@@ -1,0 +1,8 @@
+{
+  "voice_hola": { "category": "hostile", "sounds": ["thestalker:voice_hola"] },
+  "voice_corre": { "category": "hostile", "sounds": ["thestalker:voice_corre"] },
+  "stalker_ambient": { "category": "music", "sounds": [{ "name": "thestalker:the_stalker_ambient", "stream": true }] },
+  "footstep_1": { "category": "hostile", "sounds": ["thestalker:stalker_footstep_1"] },
+  "footstep_2": { "category": "hostile", "sounds": ["thestalker:stalker_footstep_2"] },
+  "footstep_3": { "category": "hostile", "sounds": ["thestalker:stalker_footstep_3"] }
+}

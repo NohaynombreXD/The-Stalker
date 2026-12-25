@@ -2,28 +2,25 @@ package com.taphmilanesa.thestalker;
 
 import com.taphmilanesa.thestalker.entity.ModEntities;
 import com.taphmilanesa.thestalker.item.ModItems;
-import net.minecraftforge.eventbus.api.bus.BusGroup;
+import com.taphmilanesa.thestalker.sound.ModSounds;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import org.slf4j.Logger;
+import com.mojang.logging.LogUtils;
 
-/**
- * The Stalker — port Java (Forge) del addon Bedrock v0.9.57.
- * Minecraft 26.1.2 + Forge 64.1.8
- * Fase 0.1.0: entidad, Ojo del Observador, evento de distancia y NO SALGAS básico.
- */
 @Mod(TheStalker.MOD_ID)
 public class TheStalker {
     public static final String MOD_ID = "thestalker";
-    public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
+    public static final Logger LOGGER = LogUtils.getLogger();
 
-    public TheStalker(FMLJavaModLoadingContext context) {
-        BusGroup modBus = context.getModBusGroup();
-        ModItems.REGISTER.register(modBus);
-        ModEntities.REGISTER.register(modBus);
-        ModItems.CREATIVE_TABS.register(modBus);
-
-        LOGGER.info("The Stalker v0.1.0 (Forge / MC 26.1.2) cargado");
+    public TheStalker() {
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModItems.REGISTER.register(bus);
+        ModItems.CREATIVE_TABS.register(bus);
+        ModEntities.REGISTER.register(bus);
+        ModSounds.REGISTER.register(bus);
+        LOGGER.info("The Stalker v0.2.0 — Forge 1.20.1 (47.4.10)");
     }
 }

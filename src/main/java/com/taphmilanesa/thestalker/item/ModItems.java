@@ -13,31 +13,20 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModItems {
     public static final DeferredRegister<Item> REGISTER =
             DeferredRegister.create(ForgeRegistries.ITEMS, TheStalker.MOD_ID);
-
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, TheStalker.MOD_ID);
 
-    public static final RegistryObject<Item> OBSERVER_EYE = REGISTER.register(
-            "observer_eye",
-            () -> new ObserverEyeItem(new Item.Properties().setId(REGISTER.key("observer_eye")).stacksTo(1))
-    );
+    public static final RegistryObject<Item> OBSERVER_EYE = REGISTER.register("observer_eye",
+            () -> new ObserverEyeItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> STALKER_GEM = REGISTER.register("stalker_gem",
+            () -> new Item(new Item.Properties().stacksTo(1)));
 
-    public static final RegistryObject<Item> STALKER_GEM = REGISTER.register(
-            "stalker_gem",
-            () -> new Item(new Item.Properties().setId(REGISTER.key("stalker_gem")).stacksTo(1))
-    );
-
-    public static final RegistryObject<CreativeModeTab> TAB = CREATIVE_TABS.register(
-            "thestalker",
+    public static final RegistryObject<CreativeModeTab> TAB = CREATIVE_TABS.register("thestalker",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.thestalker"))
                     .icon(() -> new ItemStack(OBSERVER_EYE.get()))
-                    .displayItems((params, output) -> {
-                        output.accept(OBSERVER_EYE.get());
-                        output.accept(STALKER_GEM.get());
-                    })
-                    .build()
-    );
+                    .displayItems((p, o) -> { o.accept(OBSERVER_EYE.get()); o.accept(STALKER_GEM.get()); })
+                    .build());
 
     private ModItems() {}
 }

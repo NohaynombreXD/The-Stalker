@@ -1,21 +1,17 @@
 package com.taphmilanesa.thestalker.entity;
 
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** Stalker principal de caza (thestalker:stalker en Bedrock). */
+/** thestalker:stalker — caza principal (textura thestalker_main). */
 public class StalkerEntity extends Monster {
     private boolean hunting;
 
@@ -50,18 +46,17 @@ public class StalkerEntity extends Monster {
         }
     }
 
-    public boolean isHunting() {
-        return hunting;
-    }
-
     public void setPrey(ServerPlayer player) {
         this.setTarget(player);
         this.setHunting(true);
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         if (hunting) amount *= 0.5f;
-        return super.hurtServer(level, source, amount);
+        return super.hurt(source, amount);
     }
+
+    @Override
+    protected boolean shouldDespawnInPeaceful() { return false; }
 }

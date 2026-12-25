@@ -1,37 +1,57 @@
-# The Stalker — Forge (Java)
+# The Stalker — Forge 1.20.1 (47.4.10)
 
-Port a **Minecraft Java + Forge** del addon Bedrock **The Stalker v0.9.57**.
+Port del addon Bedrock **v0.9.57** + crossover con **Peppa Maldita** y **Bluey Maldita**.
 
-| Campo | Valor |
-|--------|--------|
-| Minecraft | **26.1.2** |
-| Forge | **64.1.8** |
-| Mod ID | `thestalker` |
-| Versión del mod | **0.1.0** (fase 1) |
+## Requisitos
+- Minecraft **1.20.1**
+- Forge **47.4.10**
+- Java **17**
+- (Opcional) mods Peppa Maldita / Bluey Maldita Cap.1 en la misma carpeta `mods`
 
-## Qué trae esta fase (0.1.0)
+## Qué incluye (v0.2.0)
+- Entidades: `stalker`, `stalker_horned`, `tree_stalker`, `stalker_2d`
+- Sonidos: `voice_hola`, `voice_corre`, ambient, footsteps
+- Evento **NO SALGAS 10s** (ventana + horned)
+- **Crossover**: si Peppa/Bluey están cargados, aparecen rodeando el refugio durante los 10s y se retiran juntas al llegar a 0 (o si sales)
+- **EyesLayer** emisiva en stalker / horned / tree_stalker (para Hysteria Shaders)
 
-- **Ojo del Observador** (`observer_eye`)
-  - Dentro de casa → escena **NO SALGAS** + Stalker con cuernos en ventana
-  - Afuera → evento de distancia (contador desde 500)
-- **Stalker** (caza) y **Stalker con cuernos** (ventana / susto)
-- Mensajes en español/inglés
-- Detección de techo (incluye losas/escaleras)
+## Compilar
+```bash
+# Con MDK Forge 1.20.1-47.4.10, o desde esta carpeta si tienes gradlew del MDK:
+./gradlew build
+```
+Jar → `build/libs/thestalker-0.2.0-1.20.1.jar` → carpeta `mods`.
 
-Aún **no** portado: corridor, gema (eventos), antorchas, tree stalker, 4 días, cama, música, modelos 3D del Bedrock.
+## Probar
+```
+/give @s thestalker:observer_eye
+```
+Dentro de casa → NO SALGAS. Afuera → contador de distancia.
 
-El `.jar` va en la carpeta `mods` del cliente con **Forge 64.1.8** para **MC 26.1.2**.
+## IDs de crossover
+Si Peppa/Bluey no spawnean, abre `CrossoverCompat.java` y añade el entity id real de tu jar en `CANDIDATES_PEPPA` / `CANDIDATES_BLUEY`.
 
-## Cómo probar
+## Ojos brillantes
+Sustituye:
+- `textures/entity/thestalker_main_eyes.png`
+- `textures/entity/thestalker_horned_eyes.png`
+- `textures/entity/tree_stalker_eyes.png`
 
-1. Mundo con trucos.
-2. `/give @s thestalker:observer_eye`
-3. **Dentro de una casa** → usa el ojo → golpes + NO SALGAS.
-4. Si sales durante la cuenta → “Hola… / Corre” y caza.
-5. **Afuera** → contador de distancia.
+por mapas de ojos (blanco sobre negro/transparente) para máximo efecto con shaders.
 
-## Créditos
+## GitHub (CI)
 
-- Diseño: **Taphmilanesa812**
-- Bedrock: Grok, Claude, ChatGPT, Meta AI
-- Port Forge 0.1.0 (MC 26.1.2): Grok
+Al subir el repo a GitHub:
+
+1. **Actions → Build The Stalker** compila solo (push / PR / manual).
+2. El **.jar** queda en *Artifacts* del workflow (descarga sin compilar en tu PC).
+3. Tag `v0.2.0` → workflow **Release** publica el jar en Releases.
+
+```bash
+git init
+git add .
+git commit -m "The Stalker Forge 0.2.0 (1.20.1)"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/the-stalker.git
+git push -u origin main
+```
