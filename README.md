@@ -22,8 +22,6 @@ Aún **no** portado: corridor, gema (eventos), antorchas, tree stalker, 4 días,
 
 El `.jar` va en la carpeta `mods` del cliente con **Forge 64.1.8** para **MC 26.1.2**.
 
-> Si Gradle falla por paquetes renombrados en 26.x, abre el MDK oficial de 26.1.2 y mueve estas clases ahí; la lógica del Stalker es la misma.
-
 ## Cómo probar
 
 1. Mundo con trucos.
